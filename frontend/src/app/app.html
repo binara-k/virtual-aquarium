@@ -34,16 +34,22 @@
         [style.left.px]="fish.x"
         [style.top.px]="fish.y"
         [class.facing-left]="fish.direction === -1"
+        [class.species-goldfish]="fish.species === 'goldfish'"
+        [class.species-angelfish]="fish.species === 'angelfish'"
+        [class.species-tropical]="fish.species === 'tropical'"
+        [class.species-clownfish]="fish.species === 'clownfish'"
       >
         <div
           class="tail"
           [style.background]="fish.color1"
         ></div>
 
-        <div
-          class="fish-body"
-          [style.background]="'linear-gradient(145deg, ' + fish.color1 + ', ' + fish.color2 + ')'"
-        >
+        <div class="fish-body">
+          <div
+            class="body-shape"
+            [style.background]="'linear-gradient(145deg, ' + fish.color1 + ', ' + fish.color2 + ')'"
+          ></div>
+
           <div class="dorsal-fin"></div>
           <div class="bottom-fin"></div>
           <div class="pectoral-fin"></div>
@@ -70,7 +76,18 @@
   </div>
 
   <div class="controls">
-    <button (click)="feedFish()">Feed Fish</button>
+    <select
+      [value]="selectedSpecies"
+      (change)="onSpeciesChange($event)"
+      aria-label="Choose fish species"
+    >
+      <option value="goldfish">Goldfish</option>
+      <option value="angelfish">Angelfish</option>
+      <option value="tropical">Tropical Fish</option>
+      <option value="clownfish">Clownfish</option>
+    </select>
+
     <button (click)="addFish()">Add Fish</button>
+    <button (click)="feedFish()">Feed Fish</button>
   </div>
 </div>

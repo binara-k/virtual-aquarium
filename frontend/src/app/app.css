@@ -26,6 +26,8 @@
   color: #477483;
 }
 
+/* Aquarium tank */
+
 .aquarium {
   position: relative;
   width: min(950px, 95%);
@@ -58,13 +60,11 @@
 }
 
 @keyframes light-shimmer {
-  from {
-    opacity: 0.4;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0.4; }
+  to { opacity: 1; }
 }
+
+/* Sand */
 
 .sand {
   position: absolute;
@@ -74,6 +74,8 @@
   background: linear-gradient(to bottom, #e9cc83, #c99e55);
   z-index: 2;
 }
+
+/* Rocks */
 
 .rock {
   position: absolute;
@@ -95,6 +97,8 @@
   height: 45px;
   right: 150px;
 }
+
+/* Plants */
 
 .plant {
   position: absolute;
@@ -142,13 +146,11 @@
 }
 
 @keyframes plant-sway {
-  from {
-    rotate: -5deg;
-  }
-  to {
-    rotate: 5deg;
-  }
+  from { rotate: -5deg; }
+  to { rotate: 5deg; }
 }
+
+/* Bubbles */
 
 .bubble {
   position: absolute;
@@ -185,19 +187,19 @@
     transform: translateY(0);
     opacity: 0;
   }
-  20% {
-    opacity: 1;
-  }
+  20% { opacity: 1; }
   100% {
     transform: translateY(-430px);
     opacity: 0;
   }
 }
 
+/* Fish container */
+
 .fish {
   position: absolute;
   width: 105px;
-  height: 65px;
+  height: 85px;
   z-index: 5;
   transition: transform 0.2s;
 }
@@ -212,12 +214,105 @@
   top: 7px;
   width: 76px;
   height: 48px;
-  border-radius: 55% 48% 48% 55%;
+  overflow: visible;
+}
+
+.body-shape {
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  border-radius: 50%;
   box-shadow:
     inset -5px -7px 10px rgba(0, 0, 0, 0.15),
     inset 5px 5px 10px rgba(255, 255, 255, 0.25),
     0 4px 8px rgba(0, 0, 0, 0.15);
+  z-index: 0;
 }
+
+/* Goldfish */
+
+.species-goldfish .body-shape {
+  border-radius: 50%;
+  transform: scale(1.04, 1.08);
+}
+
+.species-goldfish .tail {
+  width: 49px;
+  height: 54px;
+  top: 3px;
+  left: -5px;
+  clip-path: polygon(100% 50%, 65% 35%, 0 0, 22% 40%, 5% 50%, 22% 60%, 0 100%, 65% 65%);
+}
+
+/* Angelfish */
+
+.species-angelfish .body-shape {
+  border-radius: 0;
+  clip-path: polygon(0 25%, 35% 5%, 75% 15%, 100% 50%, 75% 85%, 35% 95%, 0 75%);
+}
+
+.species-angelfish .tail {
+  width: 35px;
+  height: 42px;
+  top: 10px;
+  clip-path: polygon(100% 50%, 0 0, 20% 50%, 0 100%);
+}
+
+.species-angelfish .dorsal-fin {
+  top: -29px;
+  left: 20px;
+  width: 39px;
+  height: 39px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.8), rgba(30,90,180,0.8));
+  clip-path: polygon(0 100%, 45% 0, 100% 100%);
+}
+
+.species-angelfish .bottom-fin {
+  bottom: -28px;
+  left: 23px;
+  width: 36px;
+  height: 38px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.8), rgba(30,90,180,0.8));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* Tropical fish */
+
+.species-tropical .body-shape {
+  border-radius: 65% 35% 35% 65%;
+  transform: scaleY(0.72);
+}
+
+.species-tropical .tail {
+  width: 43px;
+  height: 37px;
+  top: 13px;
+  left: -3px;
+  clip-path: polygon(100% 50%, 0 0, 28% 50%, 0 100%);
+}
+
+/* Clownfish */
+
+.species-clownfish .body-shape {
+  border-radius: 50%;
+  border: 2px solid rgba(50, 30, 20, 0.55);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 12px,
+    white 12px 21px,
+    #222 21px 24px,
+    transparent 24px 39px
+  ) !important;
+}
+
+.species-clownfish .tail {
+  width: 39px;
+  height: 42px;
+  top: 10px;
+  clip-path: polygon(100% 50%, 0 0, 20% 50%, 0 100%);
+}
+
+/* Tail animation */
 
 .tail {
   position: absolute;
@@ -229,16 +324,15 @@
   transform-origin: right center;
   animation: tail-move 0.45s ease-in-out infinite alternate;
   filter: brightness(0.95);
+  z-index: 1;
 }
 
 @keyframes tail-move {
-  from {
-    transform: rotate(-10deg) scaleX(0.95);
-  }
-  to {
-    transform: rotate(10deg) scaleX(1.05);
-  }
+  from { transform: rotate(-10deg) scaleX(0.95); }
+  to { transform: rotate(10deg) scaleX(1.05); }
 }
+
+/* Fins */
 
 .dorsal-fin {
   position: absolute;
@@ -246,9 +340,10 @@
   left: 25px;
   width: 30px;
   height: 19px;
-  background: inherit;
+  background: rgba(255, 255, 255, 0.45);
   clip-path: polygon(0 100%, 35% 0, 100% 100%);
   filter: brightness(0.85);
+  z-index: 2;
 }
 
 .bottom-fin {
@@ -257,9 +352,9 @@
   left: 27px;
   width: 27px;
   height: 15px;
-  background: inherit;
+  background: rgba(255, 255, 255, 0.4);
   clip-path: polygon(0 0, 100% 0, 55% 100%);
-  filter: brightness(0.85);
+  z-index: 2;
 }
 
 .pectoral-fin {
@@ -268,20 +363,19 @@
   left: 34px;
   width: 20px;
   height: 15px;
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.4);
   border-radius: 100% 0 100% 0;
   transform: rotate(25deg);
   animation: fin-move 0.7s ease-in-out infinite alternate;
+  z-index: 2;
 }
 
 @keyframes fin-move {
-  from {
-    transform: rotate(15deg);
-  }
-  to {
-    transform: rotate(35deg);
-  }
+  from { transform: rotate(15deg); }
+  to { transform: rotate(35deg); }
 }
+
+/* Eyes */
 
 .eye {
   position: absolute;
@@ -293,7 +387,7 @@
   border: 2px solid #17252a;
   border-radius: 50%;
   box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
-  z-index: 2;
+  z-index: 3;
 }
 
 .eye::after {
@@ -315,7 +409,10 @@
   height: 23px;
   border-right: 2px solid rgba(80, 40, 20, 0.3);
   border-radius: 50%;
+  z-index: 2;
 }
+
+/* Mouth */
 
 .mouth {
   position: absolute;
@@ -326,7 +423,7 @@
   border-bottom: 2px solid rgba(50, 30, 20, 0.7);
   border-radius: 50%;
   transition: all 0.15s ease;
-  z-index: 2;
+  z-index: 3;
 }
 
 .mouth-open {
@@ -339,6 +436,8 @@
   border-radius: 50%;
 }
 
+/* Food */
+
 .food {
   position: absolute;
   width: 10px;
@@ -350,22 +449,30 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
+/* Controls */
+
 .controls {
   display: flex;
   justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 15px;
   margin-top: 20px;
 }
 
-.controls button {
+.controls button,
+.controls select {
   padding: 12px 25px;
   font-size: 16px;
   font-weight: bold;
   border: none;
   border-radius: 10px;
+  cursor: pointer;
+}
+
+.controls button {
   background: #ff9f1c;
   color: white;
-  cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
@@ -378,6 +485,19 @@
 .controls button:active {
   transform: translateY(0);
 }
+
+.controls select {
+  background: white;
+  color: #063b54;
+  border: 2px solid #159ac5;
+  outline: none;
+}
+
+.controls select:focus {
+  border-color: #063b54;
+}
+
+/* Responsive */
 
 @media (max-width: 600px) {
   .aquarium-page {
@@ -398,8 +518,9 @@
     gap: 10px;
   }
 
-  .controls button {
-    padding: 11px 18px;
+  .controls button,
+  .controls select {
+    padding: 11px 15px;
     font-size: 14px;
   }
 }

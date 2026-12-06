@@ -6,8 +6,11 @@ import {
   OnInit
 } from '@angular/core';
 
+type FishSpecies = 'goldfish' | 'angelfish' | 'tropical' | 'clownfish';
+
 interface Fish {
   id: number;
+  species: FishSpecies;
   x: number;
   y: number;
   direction: number;
@@ -32,6 +35,7 @@ export class App implements OnInit, OnDestroy {
   fishes: Fish[] = [
     {
       id: 1,
+      species: 'goldfish',
       x: 50,
       y: 150,
       direction: 1,
@@ -46,6 +50,7 @@ export class App implements OnInit, OnDestroy {
     },
     {
       id: 2,
+      species: 'tropical',
       x: 500,
       y: 260,
       direction: -1,
@@ -54,14 +59,15 @@ export class App implements OnInit, OnDestroy {
       velocityX: -1,
       velocityY: 0,
       speed: 1.7,
-      color1: '#38bdf8',
-      color2: '#2563eb',
+      color1: '#a855f7',
+      color2: '#7e22ce',
       mouthOpen: false
     }
   ];
 
-  foodVisible = false;
+  selectedSpecies: FishSpecies = 'goldfish';
 
+  foodVisible = false;
   foodX = 400;
   foodY = 20;
 
@@ -71,12 +77,9 @@ export class App implements OnInit, OnDestroy {
   private foodTimer: ReturnType<typeof setInterval> | undefined;
   private mouthTimer: ReturnType<typeof setTimeout> | undefined;
 
-  constructor(
-    private cdr: ChangeDetectorRef
-  ) {}
+  constructor(private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
-
     for (const fish of this.fishes) {
       this.chooseNewTarget(fish);
     }
@@ -87,14 +90,22 @@ export class App implements OnInit, OnDestroy {
     }, 30);
   }
 
+  onSpeciesChange(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+
+    if (
+      value === 'goldfish' ||
+      value === 'angelfish' ||
+      value === 'tropical' ||
+      value === 'clownfish'
+    ) {
+      this.selectedSpecies = value;
+    }
+  }
+
   moveAllFish(): void {
-
     for (const fish of this.fishes) {
-
-      if (
-        this.foodVisible &&
-        this.feedingFish === fish
-      ) {
+      if (this.foodVisible && this.feedingFish === fish) {
         this.moveTowardFood(fish);
       } else {
         this.moveNormally(fish);
@@ -103,10 +114,8 @@ export class App implements OnInit, OnDestroy {
   }
 
   moveNormally(fish: Fish): void {
-
     const dx = fish.targetX - fish.x;
     const dy = fish.targetY - fish.y;
-
     const distance = Math.sqrt(dx * dx + dy * dy);
 
     if (distance < 25) {
@@ -135,7 +144,6 @@ export class App implements OnInit, OnDestroy {
   }
 
   moveTowardFood(fish: Fish): void {
-
     const fishCenterX = fish.x + 52;
 
     if (this.foodX > fishCenterX + 5) {
@@ -152,7 +160,6 @@ export class App implements OnInit, OnDestroy {
 
     const dx = this.foodX - mouthX;
     const dy = this.foodY - mouthY;
-
     const distance = Math.sqrt(dx * dx + dy * dy);
 
     fish.mouthOpen = distance < 55;
@@ -177,7 +184,6 @@ export class App implements OnInit, OnDestroy {
   }
 
   keepFishInside(fish: Fish): void {
-
     if (fish.x < 10) {
       fish.x = 10;
     }
@@ -196,30 +202,24 @@ export class App implements OnInit, OnDestroy {
   }
 
   chooseNewTarget(fish: Fish): void {
-
     fish.targetX = 50 + Math.random() * 680;
     fish.targetY = 50 + Math.random() * 280;
   }
 
   addFish(): void {
+    const speciesColors: Record<FishSpecies, [string, string]> = {
+      goldfish: ['#ff9f1c', '#ff6b35'],
+      angelfish: ['#60a5fa', '#1d4ed8'],
+      tropical: ['#a855f7', '#7e22ce'],
+      clownfish: ['#ff8a22', '#e85d04']
+    };
 
-    const colors = [
-      ['#ff9f1c', '#ff6b35'],
-      ['#38bdf8', '#2563eb'],
-      ['#a855f7', '#7e22ce'],
-      ['#f472b6', '#db2777'],
-      ['#facc15', '#eab308'],
-      ['#34d399', '#059669']
-    ];
-
-    const randomColor = colors[
-      Math.floor(Math.random() * colors.length)
-    ];
-
+    const colors = speciesColors[this.selectedSpecies];
     const direction = Math.random() > 0.5 ? 1 : -1;
 
     const newFish: Fish = {
       id: Date.now(),
+      species: this.selectedSpecies,
       x: 100 + Math.random() * 550,
       y: 80 + Math.random() * 250,
       direction,
@@ -228,8 +228,8 @@ export class App implements OnInit, OnDestroy {
       velocityX: direction,
       velocityY: 0,
       speed: 1.5 + Math.random() * 0.8,
-      color1: randomColor[0],
-      color2: randomColor[1],
+      color1: colors[0],
+      color2: colors[1],
       mouthOpen: false
     };
 
@@ -238,7 +238,6 @@ export class App implements OnInit, OnDestroy {
   }
 
   feedFish(): void {
-
     for (const fish of this.fishes) {
       fish.mouthOpen = false;
     }
@@ -260,7 +259,6 @@ export class App implements OnInit, OnDestroy {
     this.feedingFish = this.findClosestFish();
 
     this.foodTimer = setInterval(() => {
-
       this.foodY += 1.3;
 
       if (this.foodY >= 400) {
@@ -273,23 +271,19 @@ export class App implements OnInit, OnDestroy {
       }
 
       this.cdr.detectChanges();
-
     }, 30);
   }
 
   findClosestFish(): Fish {
-
     let closestFish = this.fishes[0];
     let closestDistance = Infinity;
 
     for (const fish of this.fishes) {
-
       const centerX = fish.x + 52;
       const centerY = fish.y + 31;
 
       const dx = this.foodX - centerX;
       const dy = this.foodY - centerY;
-
       const distance = Math.sqrt(dx * dx + dy * dy);
 
       if (distance < closestDistance) {
@@ -302,7 +296,6 @@ export class App implements OnInit, OnDestroy {
   }
 
   eatFood(fish: Fish): void {
-
     this.foodVisible = false;
 
     if (this.foodTimer) {
@@ -311,7 +304,6 @@ export class App implements OnInit, OnDestroy {
     }
 
     fish.mouthOpen = true;
-
     this.feedingFish = null;
 
     this.chooseNewTarget(fish);
@@ -328,7 +320,6 @@ export class App implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-
     if (this.fishTimer) {
       clearInterval(this.fishTimer);
     }
