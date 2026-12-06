@@ -1,3 +1,4 @@
+
 import {
   ChangeDetectorRef,
   Component,
@@ -27,10 +28,6 @@ interface Fish {
   styleUrl: './app.css'
 })
 export class App implements OnInit, OnDestroy {
-
-  // =========================
-  // FISHES
-  // =========================
 
   fishes: Fish[] = [
     {
@@ -63,11 +60,6 @@ export class App implements OnInit, OnDestroy {
     }
   ];
 
-
-  // =========================
-  // FOOD
-  // =========================
-
   foodVisible = false;
 
   foodX = 400;
@@ -75,26 +67,13 @@ export class App implements OnInit, OnDestroy {
 
   feedingFish: Fish | null = null;
 
-
-  // =========================
-  // TIMERS
-  // =========================
-
-  private fishTimer:
-    ReturnType<typeof setInterval> | undefined;
-
-  private foodTimer:
-    ReturnType<typeof setInterval> | undefined;
-
+  private fishTimer: ReturnType<typeof setInterval> | undefined;
+  private foodTimer: ReturnType<typeof setInterval> | undefined;
+  private mouthTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor(
     private cdr: ChangeDetectorRef
   ) {}
-
-
-  // =========================
-  // START
-  // =========================
 
   ngOnInit(): void {
 
@@ -103,18 +82,10 @@ export class App implements OnInit, OnDestroy {
     }
 
     this.fishTimer = setInterval(() => {
-
       this.moveAllFish();
-
       this.cdr.detectChanges();
-
     }, 30);
   }
-
-
-  // =========================
-  // MOVE ALL FISH
-  // =========================
 
   moveAllFish(): void {
 
@@ -124,72 +95,33 @@ export class App implements OnInit, OnDestroy {
         this.foodVisible &&
         this.feedingFish === fish
       ) {
-
         this.moveTowardFood(fish);
-
       } else {
-
         this.moveNormally(fish);
       }
     }
   }
 
-
-  // =========================
-  // NORMAL SWIMMING
-  // =========================
-
   moveNormally(fish: Fish): void {
 
-    const dx =
-      fish.targetX - fish.x;
+    const dx = fish.targetX - fish.x;
+    const dy = fish.targetY - fish.y;
 
-    const dy =
-      fish.targetY - fish.y;
-
-    const distance =
-      Math.sqrt(
-        dx * dx +
-        dy * dy
-      );
-
+    const distance = Math.sqrt(dx * dx + dy * dy);
 
     if (distance < 25) {
-
       this.chooseNewTarget(fish);
-
       return;
     }
 
+    const desiredVelocityX = (dx / distance) * fish.speed;
+    const desiredVelocityY = (dy / distance) * fish.speed;
 
-    const desiredVelocityX =
-      (dx / distance) *
-      fish.speed;
+    fish.velocityX += (desiredVelocityX - fish.velocityX) * 0.03;
+    fish.velocityY += (desiredVelocityY - fish.velocityY) * 0.03;
 
-    const desiredVelocityY =
-      (dy / distance) *
-      fish.speed;
-
-
-    fish.velocityX +=
-      (
-        desiredVelocityX -
-        fish.velocityX
-      ) * 0.03;
-
-    fish.velocityY +=
-      (
-        desiredVelocityY -
-        fish.velocityY
-      ) * 0.03;
-
-
-    fish.x +=
-      fish.velocityX;
-
-    fish.y +=
-      fish.velocityY;
-
+    fish.x += fish.velocityX;
+    fish.y += fish.velocityY;
 
     if (fish.velocityX > 0.2) {
       fish.direction = 1;
@@ -199,142 +131,50 @@ export class App implements OnInit, OnDestroy {
       fish.direction = -1;
     }
 
-
     this.keepFishInside(fish);
   }
-
-
-  // =========================
-  // MOVE TOWARD FOOD
-  // =========================
 
   moveTowardFood(fish: Fish): void {
 
-    const fishCenterX =
-      fish.x + 50;
+    const fishCenterX = fish.x + 52;
 
-
-    // Face food
-    if (
-      this.foodX >
-      fishCenterX + 5
-    ) {
-
+    if (this.foodX > fishCenterX + 5) {
       fish.direction = 1;
-
-    } else if (
-      this.foodX <
-      fishCenterX - 5
-    ) {
-
+    } else if (this.foodX < fishCenterX - 5) {
       fish.direction = -1;
     }
 
+    const mouthX = fish.direction === 1
+      ? fish.x + 103
+      : fish.x + 2;
 
-    // =========================
-    // MOUTH POSITION
-    // =========================
+    const mouthY = fish.y + 37;
 
-    let mouthX: number;
+    const dx = this.foodX - mouthX;
+    const dy = this.foodY - mouthY;
 
+    const distance = Math.sqrt(dx * dx + dy * dy);
 
-    if (fish.direction === 1) {
+    fish.mouthOpen = distance < 55;
 
-      mouthX =
-        fish.x + 94;
-
-    } else {
-
-      mouthX =
-        fish.x + 6;
-    }
-
-
-    const mouthY =
-      fish.y + 30;
-
-
-    // =========================
-    // DISTANCE TO FOOD
-    // =========================
-
-    const dx =
-      this.foodX - mouthX;
-
-    const dy =
-      this.foodY - mouthY;
-
-    const distance =
-      Math.sqrt(
-        dx * dx +
-        dy * dy
-      );
-
-
-    // =========================
-    // OPEN MOUTH
-    // =========================
-
-    fish.mouthOpen =
-      distance < 55;
-
-
-    // =========================
-    // EAT FOOD
-    // =========================
-
-    if (distance < 12) {
-
+    if (distance <= 10) {
       this.eatFood(fish);
-
       return;
     }
 
+    const chaseSpeed = fish.speed + 0.7;
 
-    // =========================
-    // CHASE FOOD
-    // =========================
+    const desiredVelocityX = (dx / distance) * chaseSpeed;
+    const desiredVelocityY = (dy / distance) * chaseSpeed;
 
-    const chaseSpeed =
-      fish.speed + 0.7;
+    fish.velocityX += (desiredVelocityX - fish.velocityX) * 0.08;
+    fish.velocityY += (desiredVelocityY - fish.velocityY) * 0.08;
 
-
-    const desiredVelocityX =
-      (dx / distance) *
-      chaseSpeed;
-
-    const desiredVelocityY =
-      (dy / distance) *
-      chaseSpeed;
-
-
-    fish.velocityX +=
-      (
-        desiredVelocityX -
-        fish.velocityX
-      ) * 0.08;
-
-    fish.velocityY +=
-      (
-        desiredVelocityY -
-        fish.velocityY
-      ) * 0.08;
-
-
-    fish.x +=
-      fish.velocityX;
-
-    fish.y +=
-      fish.velocityY;
-
+    fish.x += fish.velocityX;
+    fish.y += fish.velocityY;
 
     this.keepFishInside(fish);
   }
-
-
-  // =========================
-  // KEEP FISH INSIDE
-  // =========================
 
   keepFishInside(fish: Fish): void {
 
@@ -355,306 +195,150 @@ export class App implements OnInit, OnDestroy {
     }
   }
 
+  chooseNewTarget(fish: Fish): void {
 
-  // =========================
-  // RANDOM TARGET
-  // =========================
-
-  chooseNewTarget(
-    fish: Fish
-  ): void {
-
-    fish.targetX =
-      50 +
-      Math.random() * 680;
-
-    fish.targetY =
-      50 +
-      Math.random() * 280;
+    fish.targetX = 50 + Math.random() * 680;
+    fish.targetY = 50 + Math.random() * 280;
   }
-
-
-  // =========================
-  // ADD FISH
-  // =========================
 
   addFish(): void {
 
     const colors = [
-
       ['#ff9f1c', '#ff6b35'],
-
       ['#38bdf8', '#2563eb'],
-
       ['#a855f7', '#7e22ce'],
-
       ['#f472b6', '#db2777'],
-
       ['#facc15', '#eab308'],
-
       ['#34d399', '#059669']
     ];
 
+    const randomColor = colors[
+      Math.floor(Math.random() * colors.length)
+    ];
 
-    const randomColor =
-      colors[
-        Math.floor(
-          Math.random() *
-          colors.length
-        )
-      ];
-
-
-    const direction =
-      Math.random() > 0.5
-        ? 1
-        : -1;
-
+    const direction = Math.random() > 0.5 ? 1 : -1;
 
     const newFish: Fish = {
-
       id: Date.now(),
-
-      x:
-        100 +
-        Math.random() * 550,
-
-      y:
-        80 +
-        Math.random() * 250,
-
-      direction: direction,
-
-      targetX:
-        100 +
-        Math.random() * 550,
-
-      targetY:
-        80 +
-        Math.random() * 250,
-
-      velocityX:
-        direction,
-
+      x: 100 + Math.random() * 550,
+      y: 80 + Math.random() * 250,
+      direction,
+      targetX: 100 + Math.random() * 550,
+      targetY: 80 + Math.random() * 250,
+      velocityX: direction,
       velocityY: 0,
-
-      speed:
-        1.5 +
-        Math.random() * 0.8,
-
-      color1:
-        randomColor[0],
-
-      color2:
-        randomColor[1],
-
+      speed: 1.5 + Math.random() * 0.8,
+      color1: randomColor[0],
+      color2: randomColor[1],
       mouthOpen: false
     };
 
-
-    this.fishes.push(
-      newFish
-    );
-
-
-    this.chooseNewTarget(
-      newFish
-    );
+    this.fishes.push(newFish);
+    this.chooseNewTarget(newFish);
   }
-
-
-  // =========================
-  // FEED FISH
-  // =========================
 
   feedFish(): void {
 
-    // Close all mouths
     for (const fish of this.fishes) {
-
       fish.mouthOpen = false;
     }
 
-
-    // Stop old food timer
     if (this.foodTimer) {
-
-      clearInterval(
-        this.foodTimer
-      );
-
-      this.foodTimer =
-        undefined;
+      clearInterval(this.foodTimer);
+      this.foodTimer = undefined;
     }
 
+    if (this.mouthTimer) {
+      clearTimeout(this.mouthTimer);
+      this.mouthTimer = undefined;
+    }
 
-    // New food position
-    this.foodX =
-      100 +
-      Math.random() * 600;
-
+    this.foodX = 100 + Math.random() * 600;
     this.foodY = 20;
-
     this.foodVisible = true;
 
+    this.feedingFish = this.findClosestFish();
 
-    // Find closest fish
-    this.feedingFish =
-      this.findClosestFish();
+    this.foodTimer = setInterval(() => {
 
+      this.foodY += 1.3;
 
-    // Food falls
-    this.foodTimer =
-      setInterval(() => {
+      if (this.foodY >= 400) {
+        this.foodY = 400;
 
-        this.foodY += 1.3;
-
-
-        if (
-          this.foodY >= 400
-        ) {
-
-          this.foodY = 400;
-
-
-          if (this.foodTimer) {
-
-            clearInterval(
-              this.foodTimer
-            );
-
-            this.foodTimer =
-              undefined;
-          }
+        if (this.foodTimer) {
+          clearInterval(this.foodTimer);
+          this.foodTimer = undefined;
         }
+      }
 
+      this.cdr.detectChanges();
 
-        this.cdr.detectChanges();
-
-      }, 30);
+    }, 30);
   }
-
-
-  // =========================
-  // FIND CLOSEST FISH
-  // =========================
 
   findClosestFish(): Fish {
 
-    let closestFish =
-      this.fishes[0];
-
-    let closestDistance =
-      Infinity;
-
+    let closestFish = this.fishes[0];
+    let closestDistance = Infinity;
 
     for (const fish of this.fishes) {
 
-      const centerX =
-        fish.x + 50;
+      const centerX = fish.x + 52;
+      const centerY = fish.y + 31;
 
-      const centerY =
-        fish.y + 25;
+      const dx = this.foodX - centerX;
+      const dy = this.foodY - centerY;
 
+      const distance = Math.sqrt(dx * dx + dy * dy);
 
-      const dx =
-        this.foodX -
-        centerX;
-
-      const dy =
-        this.foodY -
-        centerY;
-
-
-      const distance =
-        Math.sqrt(
-          dx * dx +
-          dy * dy
-        );
-
-
-      if (
-        distance <
-        closestDistance
-      ) {
-
-        closestDistance =
-          distance;
-
-        closestFish =
-          fish;
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestFish = fish;
       }
     }
-
 
     return closestFish;
   }
 
-
-  // =========================
-  // EAT FOOD
-  // =========================
-
   eatFood(fish: Fish): void {
 
-    // Hide food
     this.foodVisible = false;
 
-
-    // Stop food timer
     if (this.foodTimer) {
-
-      clearInterval(
-        this.foodTimer
-      );
-
-      this.foodTimer =
-        undefined;
+      clearInterval(this.foodTimer);
+      this.foodTimer = undefined;
     }
 
-
-    // Keep mouth open briefly
     fish.mouthOpen = true;
-
 
     this.feedingFish = null;
 
+    this.chooseNewTarget(fish);
 
-    this.chooseNewTarget(
-      fish
-    );
+    if (this.mouthTimer) {
+      clearTimeout(this.mouthTimer);
+    }
 
-
-    // Close mouth after eating
-    setTimeout(() => {
-
+    this.mouthTimer = setTimeout(() => {
       fish.mouthOpen = false;
-
+      this.mouthTimer = undefined;
       this.cdr.detectChanges();
-
     }, 300);
   }
-
-
-  // =========================
-  // CLEAN UP
-  // =========================
 
   ngOnDestroy(): void {
 
     if (this.fishTimer) {
-
-      clearInterval(
-        this.fishTimer
-      );
+      clearInterval(this.fishTimer);
     }
 
-
     if (this.foodTimer) {
+      clearInterval(this.foodTimer);
+    }
 
-      clearInterval(
-        this.foodTimer
-      );
+    if (this.mouthTimer) {
+      clearTimeout(this.mouthTimer);
     }
   }
 }

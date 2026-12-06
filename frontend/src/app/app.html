@@ -1,170 +1,76 @@
+
 <div class="aquarium-page">
-
-  <!-- TITLE -->
-
   <div class="title">
-
-    <h1>
-      Virtual Aquarium
-    </h1>
-
-    <p>
-      Create your own underwater world
-    </p>
-
+    <h1>Virtual Aquarium</h1>
+    <p>Create your own underwater world</p>
   </div>
 
-
-  <!-- AQUARIUM -->
-
   <div class="aquarium">
-
-
-    <!-- LIGHT -->
-
     <div class="light light-one"></div>
-
     <div class="light light-two"></div>
 
-
-    <!-- BUBBLES -->
-
     <div class="bubble bubble-one"></div>
-
     <div class="bubble bubble-two"></div>
-
     <div class="bubble bubble-three"></div>
 
-
-    <!-- PLANTS -->
-
     <div class="plant plant-one">
-
       <span></span>
-
       <span></span>
-
       <span></span>
-
     </div>
-
 
     <div class="plant plant-two">
-
       <span></span>
-
       <span></span>
-
       <span></span>
-
     </div>
 
-
-    <!-- ROCKS -->
-
     <div class="rock rock-one"></div>
-
     <div class="rock rock-two"></div>
 
-
-    <!-- =========================
-         FISHES
-    ========================== -->
-
     @for (fish of fishes; track fish.id) {
-
       <div
         class="fish"
         [style.left.px]="fish.x"
         [style.top.px]="fish.y"
         [class.facing-left]="fish.direction === -1"
       >
-
-
-        <!-- TAIL -->
-
         <div
           class="tail"
-          [style.border-right-color]="fish.color1"
+          [style.background]="fish.color1"
         ></div>
-
-
-        <!-- BODY -->
 
         <div
           class="fish-body"
-          [style.background]="
-            'linear-gradient(to right, ' +
-            fish.color1 +
-            ', ' +
-            fish.color2 +
-            ')'
-          "
+          [style.background]="'linear-gradient(145deg, ' + fish.color1 + ', ' + fish.color2 + ')'"
         >
-
-
-          <!-- EYE -->
-
+          <div class="dorsal-fin"></div>
+          <div class="bottom-fin"></div>
+          <div class="pectoral-fin"></div>
+          <div class="gill"></div>
           <div class="eye"></div>
-
-
-          <!-- MOUTH -->
 
           <div
             class="mouth"
             [class.mouth-open]="fish.mouthOpen"
           ></div>
-
-
         </div>
-
       </div>
-
     }
 
-
-    <!-- =========================
-         FOOD
-    ========================== -->
-
     @if (foodVisible) {
-
       <div
         class="food"
         [style.left.px]="foodX"
         [style.top.px]="foodY"
       ></div>
-
     }
 
-
-    <!-- SAND -->
-
     <div class="sand"></div>
-
-
   </div>
-
-
-  <!-- =========================
-       BUTTONS
-  ========================== -->
 
   <div class="controls">
-
-    <button
-      (click)="feedFish()"
-    >
-      Feed Fish
-    </button>
-
-
-    <button
-      (click)="addFish()"
-    >
-      Add Fish
-    </button>
-
+    <button (click)="feedFish()">Feed Fish</button>
+    <button (click)="addFish()">Add Fish</button>
   </div>
-
 </div>
