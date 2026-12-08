@@ -5,7 +5,12 @@
     <p>Create your own underwater world</p>
   </div>
 
-  <div class="aquarium">
+  <div
+    class="aquarium"
+    [class.theme-ocean]="aquariumTheme === 'ocean'"
+    [class.theme-sunset]="aquariumTheme === 'sunset'"
+    [class.theme-fantasy]="aquariumTheme === 'fantasy'"
+  >
     <div class="light light-one"></div>
     <div class="light light-two"></div>
 
@@ -16,15 +21,11 @@
     <div class="bubble bubble-five"></div>
 
     <div class="plant plant-one">
-      <span></span>
-      <span></span>
-      <span></span>
+      <span></span><span></span><span></span>
     </div>
 
     <div class="plant plant-two">
-      <span></span>
-      <span></span>
-      <span></span>
+      <span></span><span></span><span></span>
     </div>
 
     <div class="rock rock-one"></div>
@@ -42,10 +43,7 @@
         [class.species-tropical]="fish.species === 'tropical'"
         [class.species-clownfish]="fish.species === 'clownfish'"
       >
-        <div
-          class="tail"
-          [style.background]="fish.color1"
-        ></div>
+        <div class="tail" [style.background]="fish.color1"></div>
 
         <div class="fish-body">
           <div
@@ -59,10 +57,7 @@
           <div class="gill"></div>
           <div class="eye"></div>
 
-          <div
-            class="mouth"
-            [class.mouth-open]="fish.mouthOpen"
-          ></div>
+          <div class="mouth" [class.mouth-open]="fish.mouthOpen"></div>
         </div>
       </div>
     }
@@ -76,6 +71,20 @@
     }
 
     <div class="sand"></div>
+  </div>
+
+  <div class="theme-controls">
+    <label for="themeSelect">Aquarium Theme</label>
+
+    <select
+      id="themeSelect"
+      [value]="aquariumTheme"
+      (change)="onThemeChange($event)"
+    >
+      <option value="ocean">Ocean Blue</option>
+      <option value="sunset">Sunset Reef</option>
+      <option value="fantasy">Fantasy</option>
+    </select>
   </div>
 
   <div class="controls">
@@ -92,7 +101,6 @@
 
     <div class="color-picker">
       <label for="fishColor">Fish Color</label>
-
       <input
         id="fishColor"
         type="color"
@@ -101,16 +109,8 @@
       />
     </div>
 
-    <button class="add-button" (click)="addFish()">
-      Add Fish
-    </button>
-
-    <button class="remove-button" (click)="removeFish()">
-      Remove Fish
-    </button>
-
-    <button class="feed-button" (click)="feedFish()">
-      Feed Fish
-    </button>
+    <button class="add-button" (click)="addFish()">Add Fish</button>
+    <button class="remove-button" (click)="removeFish()">Remove Fish</button>
+    <button class="feed-button" (click)="feedFish()">Feed Fish</button>
   </div>
 </div>
