@@ -66,6 +66,7 @@ export class App implements OnInit, OnDestroy {
   ];
 
   selectedSpecies: FishSpecies = 'goldfish';
+  selectedColor = '#ff9f1c';
 
   foodVisible = false;
   foodX = 400;
@@ -102,7 +103,20 @@ export class App implements OnInit, OnDestroy {
       value === 'clownfish'
     ) {
       this.selectedSpecies = value;
+
+      const defaultColors: Record<FishSpecies, string> = {
+        goldfish: '#ff9f1c',
+        angelfish: '#60a5fa',
+        tropical: '#a855f7',
+        clownfish: '#ff8a22'
+      };
+
+      this.selectedColor = defaultColors[value];
     }
+  }
+
+  onColorChange(event: Event): void {
+    this.selectedColor = (event.target as HTMLInputElement).value;
   }
 
   moveAllFish(): void {
@@ -209,14 +223,7 @@ export class App implements OnInit, OnDestroy {
   }
 
   addFish(): void {
-    const speciesColors: Record<FishSpecies, [string, string]> = {
-      goldfish: ['#ff9f1c', '#ff6b35'],
-      angelfish: ['#60a5fa', '#1d4ed8'],
-      tropical: ['#a855f7', '#7e22ce'],
-      clownfish: ['#ff8a22', '#e85d04']
-    };
-
-    const colors = speciesColors[this.selectedSpecies];
+    const color2 = this.adjustColor(this.selectedColor, -35);
     const direction = Math.random() > 0.5 ? 1 : -1;
 
     const newFish: Fish = {
@@ -230,13 +237,26 @@ export class App implements OnInit, OnDestroy {
       velocityX: direction,
       velocityY: 0,
       speed: 1.5 + Math.random() * 0.8,
-      color1: colors[0],
-      color2: colors[1],
+      color1: this.selectedColor,
+      color2,
       mouthOpen: false
     };
 
     this.fishes.push(newFish);
     this.chooseNewTarget(newFish);
+  }
+
+  adjustColor(color: string, amount: number): string {
+    const hex = color.replace('#', '');
+
+    const red = Math.max(0, Math.min(255, parseInt(hex.substring(0, 2), 16) + amount));
+    const green = Math.max(0, Math.min(255, parseInt(hex.substring(2, 4), 16) + amount));
+    const blue = Math.max(0, Math.min(255, parseInt(hex.substring(4, 6), 16) + amount));
+
+    return '#' +
+      red.toString(16).padStart(2, '0') +
+      green.toString(16).padStart(2, '0') +
+      blue.toString(16).padStart(2, '0');
   }
 
   removeFish(): void {

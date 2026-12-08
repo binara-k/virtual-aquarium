@@ -89,8 +89,27 @@
       <option value="clownfish">Clownfish</option>
     </select>
 
-    <button (click)="addFish()">Add Fish</button>
-    <button (click)="removeFish()">Remove Fish</button>
-    <button (click)="feedFish()">Feed Fish</button>
+    <div class="color-picker">
+      <label for="fishColor">Fish Color</label>
+
+      <input
+        id="fishColor"
+        type="color"
+        [value]="selectedColor"
+        (input)="onColorChange($event)"
+      />
+    </div>
+
+    <button class="add-button" (click)="addFish()">
+      Add Fish
+    </button>
+
+    <button class="remove-button" (click)="removeFish()">
+      Remove Fish
+    </button>
+
+    <button class="feed-button" (click)="feedFish()">
+      Feed Fish
+    </button>
   </div>
 </div>
