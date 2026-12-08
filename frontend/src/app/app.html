@@ -1,76 +1,214 @@
-
+ 
 <div class="aquarium-page">
+
   <div class="title">
     <h1>Virtual Aquarium</h1>
     <p>Create your own underwater world</p>
   </div>
 
-  <div
-    class="aquarium"
-    [class.theme-ocean]="aquariumTheme === 'ocean'"
-    [class.theme-sunset]="aquariumTheme === 'sunset'"
-    [class.theme-fantasy]="aquariumTheme === 'fantasy'"
-  >
-    <div class="light light-one"></div>
-    <div class="light light-two"></div>
+  <div class="aquarium-layout">
 
-    <div class="bubble bubble-one"></div>
-    <div class="bubble bubble-two"></div>
-    <div class="bubble bubble-three"></div>
-    <div class="bubble bubble-four"></div>
-    <div class="bubble bubble-five"></div>
+    <div
+      class="aquarium"
+      [class.theme-ocean]="aquariumTheme === 'ocean'"
+      [class.theme-sunset]="aquariumTheme === 'sunset'"
+      [class.theme-fantasy]="aquariumTheme === 'fantasy'"
+      (click)="clearSelection()"
+    >
+      <div class="light light-one"></div>
+      <div class="light light-two"></div>
 
-    <div class="plant plant-one">
-      <span></span><span></span><span></span>
-    </div>
+      <div class="bubble bubble-one"></div>
+      <div class="bubble bubble-two"></div>
+      <div class="bubble bubble-three"></div>
+      <div class="bubble bubble-four"></div>
+      <div class="bubble bubble-five"></div>
 
-    <div class="plant plant-two">
-      <span></span><span></span><span></span>
-    </div>
-
-    <div class="rock rock-one"></div>
-    <div class="rock rock-two"></div>
-
-    @for (fish of fishes; track fish.id) {
-      <div
-        class="fish"
-        [style.left.px]="fish.x"
-        [style.top.px]="fish.y"
-        [style.--fish-color]="fish.color1"
-        [class.facing-left]="fish.direction === -1"
-        [class.species-goldfish]="fish.species === 'goldfish'"
-        [class.species-angelfish]="fish.species === 'angelfish'"
-        [class.species-tropical]="fish.species === 'tropical'"
-        [class.species-clownfish]="fish.species === 'clownfish'"
-      >
-        <div class="tail" [style.background]="fish.color1"></div>
-
-        <div class="fish-body">
-          <div
-            class="body-shape"
-            [style.background]="'linear-gradient(145deg, ' + fish.color1 + ', ' + fish.color2 + ')'"
-          ></div>
-
-          <div class="dorsal-fin"></div>
-          <div class="bottom-fin"></div>
-          <div class="pectoral-fin"></div>
-          <div class="gill"></div>
-          <div class="eye"></div>
-
-          <div class="mouth" [class.mouth-open]="fish.mouthOpen"></div>
-        </div>
+      <div class="plant plant-one">
+        <span></span>
+        <span></span>
+        <span></span>
       </div>
-    }
 
-    @if (foodVisible) {
-      <div
-        class="food"
-        [style.left.px]="foodX"
-        [style.top.px]="foodY"
-      ></div>
-    }
+      <div class="plant plant-two">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
 
-    <div class="sand"></div>
+      <div class="rock rock-one"></div>
+      <div class="rock rock-two"></div>
+
+      @for (fish of fishes; track fish.id) {
+        <div
+          class="fish"
+          [style.left.px]="fish.x"
+          [style.top.px]="fish.y"
+          [style.--fish-color]="fish.color1"
+          [class.facing-left]="fish.direction === -1"
+          [class.selected]="selectedFishId === fish.id"
+          [class.species-goldfish]="fish.species === 'goldfish'"
+          [class.species-angelfish]="fish.species === 'angelfish'"
+          [class.species-tropical]="fish.species === 'tropical'"
+          [class.species-clownfish]="fish.species === 'clownfish'"
+          (click)="$event.stopPropagation(); selectFish(fish)"
+          [title]="'Click to select fish'"
+        >
+          <div class="tail" [style.background]="fish.color1"></div>
+
+          <div class="fish-body">
+            <div
+              class="body-shape"
+              [style.background]="'linear-gradient(145deg, ' + fish.color1 + ', ' + fish.color2 + ')'"
+            ></div>
+
+            <div class="dorsal-fin"></div>
+            <div class="bottom-fin"></div>
+            <div class="pectoral-fin"></div>
+            <div class="gill"></div>
+            <div class="eye"></div>
+
+            <div
+              class="mouth"
+              [class.mouth-open]="fish.mouthOpen"
+            ></div>
+          </div>
+        </div>
+      }
+
+      @if (fishes.length === 0) {
+        <div class="empty-tank-message">
+          <span>🐠</span>
+          <p>Your aquarium is waiting for its first fish!</p>
+          <small>Choose a fish below and click "Add Fish".</small>
+        </div>
+      }
+
+      @if (foodVisible) {
+        <div
+          class="food"
+          [style.left.px]="foodX"
+          [style.top.px]="foodY"
+        ></div>
+      }
+
+      <div class="sand"></div>
+    </div>
+
+    <div class="information-column">
+
+      <div class="fish-panel">
+
+        <div class="fish-panel-heading">
+          <h2>Fish Information</h2>
+
+          @if (selectedFish) {
+            <span class="selected-indicator">Selected</span>
+          } @else {
+            <span class="not-selected-indicator">Not selected</span>
+          }
+        </div>
+
+        @if (selectedFish; as fish) {
+          <div class="fish-details">
+
+            <div class="fish-detail">
+              <span class="detail-label">Fish name</span>
+              <strong>{{ fish.name }}</strong>
+            </div>
+
+            <div class="fish-detail">
+              <span class="detail-label">Fish ID</span>
+              <strong>#{{ fish.id }}</strong>
+            </div>
+
+            <div class="fish-detail">
+              <span class="detail-label">Species</span>
+              <strong>{{ getSpeciesName(fish.species) }}</strong>
+            </div>
+
+            <div class="fish-detail">
+              <span class="detail-label">Fish colour</span>
+              <span
+                class="detail-color"
+                [style.background]="fish.color1"
+              ></span>
+            </div>
+
+          </div>
+
+          <div class="speed-controls">
+            <div class="speed-heading">
+              <label for="fishSpeed">Swimming Speed</label>
+              <strong>{{ fish.speed.toFixed(1) }}</strong>
+            </div>
+
+            <input
+              id="fishSpeed"
+              type="range"
+              min="0.5"
+              max="5"
+              step="0.1"
+              [value]="fish.speed"
+              (input)="onSpeedChange($event)"
+            />
+
+            <div class="speed-labels">
+              <span>Slow</span>
+              <span>Fast</span>
+            </div>
+          </div>
+
+          <div class="rename-controls">
+            <label for="fishName">Change fish name</label>
+
+            <input
+              id="fishName"
+              type="text"
+              maxlength="20"
+              [value]="fishNameInput"
+              (input)="onFishNameChange($event)"
+              (keyup.enter)="renameSelectedFish()"
+              placeholder="Enter a fish name"
+            />
+
+            <button
+              class="rename-button"
+              (click)="renameSelectedFish()"
+              [disabled]="!fishNameInput.trim()"
+            >
+              Rename Fish
+            </button>
+          </div>
+
+          <p class="selection-hint">
+            Select another fish to view its information.
+          </p>
+
+        } @else {
+          <div class="no-selection">
+            <div class="empty-fish-icon">🐟</div>
+
+            @if (fishes.length === 0) {
+              <h3>No fish yet</h3>
+              <p>Add your first fish to start building your aquarium.</p>
+            } @else {
+              <h3>No fish selected</h3>
+              <p>Click a fish in the aquarium to view and edit its information.</p>
+            }
+          </div>
+        }
+
+      </div>
+
+      <button
+        class="reset-button"
+        (click)="resetTank()"
+      >
+        Reset Tank
+      </button>
+
+    </div>
   </div>
 
   <div class="theme-controls">
@@ -88,6 +226,7 @@
   </div>
 
   <div class="controls">
+
     <select
       [value]="selectedSpecies"
       (change)="onSpeciesChange($event)"
@@ -109,8 +248,26 @@
       />
     </div>
 
-    <button class="add-button" (click)="addFish()">Add Fish</button>
-    <button class="remove-button" (click)="removeFish()">Remove Fish</button>
-    <button class="feed-button" (click)="feedFish()">Feed Fish</button>
+    <button class="add-button" (click)="addFish()">
+      Add Fish
+    </button>
+
+    <button
+      class="remove-button"
+      (click)="removeFish()"
+      [disabled]="!selectedFish"
+    >
+      Remove Selected Fish
+    </button>
+
+    <button
+      class="feed-button"
+      (click)="feedFish()"
+      [disabled]="fishes.length === 0"
+    >
+      Feed Fish
+    </button>
+
   </div>
+
 </div>
