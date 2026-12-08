@@ -51,6 +51,8 @@
     inset 0 0 30px rgba(255, 255, 255, 0.25);
 }
 
+/* Aquarium lights */
+
 .light {
   position: absolute;
   top: -80px;
@@ -80,6 +82,8 @@
     transform: rotate(25deg) translateX(50px);
   }
 }
+
+/* Bubbles */
 
 .bubble {
   position: absolute;
@@ -147,6 +151,8 @@
   }
 }
 
+/* Sea plants */
+
 .plant {
   position: absolute;
   bottom: 25px;
@@ -203,6 +209,8 @@
   }
 }
 
+/* Rocks */
+
 .rock {
   position: absolute;
   bottom: 30px;
@@ -223,6 +231,8 @@
   height: 45px;
 }
 
+/* Sand */
+
 .sand {
   position: absolute;
   bottom: 0;
@@ -232,6 +242,8 @@
   border-radius: 50% 50% 0 0;
   z-index: 3;
 }
+
+/* Fish movement */
 
 .fish {
   position: absolute;
@@ -256,6 +268,8 @@
   transform: scaleX(-1);
 }
 
+/* Fish body */
+
 .fish-body {
   position: absolute;
   left: 12px;
@@ -269,9 +283,10 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: linear-gradient(145deg, #ff9f1c, #ff6b35);
   box-shadow: inset -5px -5px 10px rgba(0, 0, 0, 0.15);
 }
+
+/* Goldfish */
 
 .species-goldfish .body-shape {
   border-radius: 48% 52% 50% 50%;
@@ -283,6 +298,8 @@
   height: 45px;
   clip-path: polygon(100% 50%, 0 0, 20% 50%, 0 100%);
 }
+
+/* Angelfish */
 
 .species-angelfish .body-shape {
   border-radius: 48% 48% 45% 45%;
@@ -311,6 +328,8 @@
   clip-path: polygon(100% 50%, 0 0, 20% 50%, 0 100%);
 }
 
+/* Tropical fish */
+
 .species-tropical .body-shape {
   top: 7px;
   height: 34px;
@@ -332,26 +351,34 @@
   clip-path: polygon(0 100%, 50% 0, 100% 100%);
 }
 
-.species-clownfish .body-shape {
-  border-radius: 50%;
-  background-image:
-    linear-gradient(
-      90deg,
-      transparent 25%,
-      white 25%,
-      white 38%,
-      transparent 38%,
-      transparent 62%,
-      white 62%,
-      white 75%,
-      transparent 75%
-    ),
-    linear-gradient(145deg, #ff9f1c, #e85d04) !important;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-}
+/* Clownfish */
 
 .species-clownfish .body-shape {
-  background-size: 100% 100%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+}
+
+/* White stripes are an overlay.
+   This allows the selected body colour to remain visible. */
+
+.species-clownfish .body-shape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    transparent 25%,
+    white 25%,
+    white 38%,
+    transparent 38%,
+    transparent 62%,
+    white 62%,
+    white 75%,
+    transparent 75%
+  );
+  pointer-events: none;
 }
 
 .species-clownfish .tail {
@@ -360,13 +387,14 @@
   clip-path: polygon(100% 50%, 0 0, 20% 50%, 0 100%);
 }
 
+/* Fish tail */
+
 .tail {
   position: absolute;
   left: -8px;
   top: 28px;
   width: 35px;
   height: 35px;
-  background: #ff9f1c;
   clip-path: polygon(100% 50%, 0 0, 20% 50%, 0 100%);
   transform-origin: right center;
   animation: tailMove 0.4s ease-in-out infinite alternate;
@@ -382,13 +410,15 @@
   }
 }
 
+/* Fish fins */
+
 .dorsal-fin {
   position: absolute;
   top: -10px;
   left: 25px;
   width: 35px;
   height: 15px;
-  background: #f97316;
+  background: var(--fish-color, #f97316);
   clip-path: polygon(0 100%, 30% 0, 100% 100%);
 }
 
@@ -398,7 +428,7 @@
   left: 25px;
   width: 35px;
   height: 15px;
-  background: #f97316;
+  background: var(--fish-color, #f97316);
   clip-path: polygon(0 0, 100% 0, 65% 100%);
 }
 
@@ -412,6 +442,8 @@
   border-radius: 50%;
   transform: rotate(35deg);
 }
+
+/* Fish eye */
 
 .eye {
   position: absolute;
@@ -436,6 +468,8 @@
   background: #111827;
 }
 
+/* Gill */
+
 .gill {
   position: absolute;
   top: 10px;
@@ -445,6 +479,8 @@
   border-right: 2px solid rgba(80, 40, 20, 0.35);
   border-radius: 50%;
 }
+
+/* Mouth */
 
 .mouth {
   position: absolute;
@@ -465,6 +501,8 @@
   border-radius: 50%;
 }
 
+/* Fish food */
+
 .food {
   position: absolute;
   width: 11px;
@@ -475,6 +513,8 @@
   box-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
   z-index: 5;
 }
+
+/* Controls */
 
 .controls {
   display: flex;
@@ -495,6 +535,8 @@
   cursor: pointer;
   outline: none;
 }
+
+/* Colour picker */
 
 .color-picker {
   display: flex;
@@ -517,6 +559,8 @@
   background: transparent;
   cursor: pointer;
 }
+
+/* Buttons */
 
 .controls button {
   padding: 12px 24px;
@@ -556,6 +600,8 @@
 .feed-button:hover {
   background: #15803d;
 }
+
+/* Responsive design */
 
 @media (max-width: 600px) {
   .aquarium-page {

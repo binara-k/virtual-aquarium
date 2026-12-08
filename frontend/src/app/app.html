@@ -35,6 +35,7 @@
         class="fish"
         [style.left.px]="fish.x"
         [style.top.px]="fish.y"
+        [style.--fish-color]="fish.color1"
         [class.facing-left]="fish.direction === -1"
         [class.species-goldfish]="fish.species === 'goldfish'"
         [class.species-angelfish]="fish.species === 'angelfish'"

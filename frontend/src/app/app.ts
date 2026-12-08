@@ -159,32 +159,43 @@ export class App implements OnInit, OnDestroy {
     this.keepFishInside(fish);
   }
 
+  // Corrected food chasing and mouth detection
   moveTowardFood(fish: Fish): void {
+
     const fishCenterX = fish.x + 52;
 
-    if (this.foodX > fishCenterX + 5) {
+    if (this.foodX + 5.5 > fishCenterX + 5) {
       fish.direction = 1;
-    } else if (this.foodX < fishCenterX - 5) {
+    } else if (this.foodX + 5.5 < fishCenterX - 5) {
       fish.direction = -1;
     }
 
+    // Actual mouth position, including the fish's horizontal flip
     const mouthX = fish.direction === 1
-      ? fish.x + 103
-      : fish.x + 2;
+      ? fish.x + 89.5
+      : fish.x + 15.5;
 
-    const mouthY = fish.y + 37;
+    const mouthY = fish.y + 44.5;
 
-    const dx = this.foodX - mouthX;
-    const dy = this.foodY - mouthY;
+    // Food center
+    const foodCenterX = this.foodX + 5.5;
+    const foodCenterY = this.foodY + 5.5;
+
+    const dx = foodCenterX - mouthX;
+    const dy = foodCenterY - mouthY;
+
     const distance = Math.sqrt(dx * dx + dy * dy);
 
-    fish.mouthOpen = distance < 55;
+    // Open the mouth only when food gets close
+    fish.mouthOpen = distance < 35;
 
-    if (distance <= 10) {
+    // Eat only when food actually reaches the mouth
+    if (distance <= 12) {
       this.eatFood(fish);
       return;
     }
 
+    // Move towards the food
     const chaseSpeed = fish.speed + 0.7;
 
     const desiredVelocityX = (dx / distance) * chaseSpeed;
@@ -249,9 +260,20 @@ export class App implements OnInit, OnDestroy {
   adjustColor(color: string, amount: number): string {
     const hex = color.replace('#', '');
 
-    const red = Math.max(0, Math.min(255, parseInt(hex.substring(0, 2), 16) + amount));
-    const green = Math.max(0, Math.min(255, parseInt(hex.substring(2, 4), 16) + amount));
-    const blue = Math.max(0, Math.min(255, parseInt(hex.substring(4, 6), 16) + amount));
+    const red = Math.max(
+      0,
+      Math.min(255, parseInt(hex.substring(0, 2), 16) + amount)
+    );
+
+    const green = Math.max(
+      0,
+      Math.min(255, parseInt(hex.substring(2, 4), 16) + amount)
+    );
+
+    const blue = Math.max(
+      0,
+      Math.min(255, parseInt(hex.substring(4, 6), 16) + amount)
+    );
 
     return '#' +
       red.toString(16).padStart(2, '0') +
@@ -342,8 +364,9 @@ export class App implements OnInit, OnDestroy {
       const centerX = fish.x + 52;
       const centerY = fish.y + 31;
 
-      const dx = this.foodX - centerX;
-      const dy = this.foodY - centerY;
+      const dx = this.foodX + 5.5 - centerX;
+      const dy = this.foodY + 5.5 - centerY;
+
       const distance = Math.sqrt(dx * dx + dy * dy);
 
       if (distance < closestDistance) {
