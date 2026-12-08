@@ -18,40 +18,54 @@
 .title h1 {
   margin: 0;
   font-size: 36px;
-  color: #063b54;
+  color: #075985;
+  letter-spacing: 1px;
 }
 
 .title p {
-  margin-top: 7px;
-  color: #477483;
+  margin-top: 10px;
+  color: #477b8d;
+  font-size: 16px;
 }
 
 /* Aquarium tank */
 
 .aquarium {
   position: relative;
-  width: min(950px, 95%);
-  height: 520px;
+  width: 100%;
+  max-width: 900px;
+  height: 450px;
   margin: auto;
   overflow: hidden;
-  border: 12px solid #163c4d;
-  border-radius: 25px;
-  background: linear-gradient(to bottom, #69d5ee 0%, #159ac5 45%, #07658c 100%);
-  box-shadow: 0 20px 50px rgba(0, 70, 100, 0.25);
+  border: 10px solid #8bd3e6;
+  border-radius: 20px;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(91, 205, 235, 0.35),
+      rgba(0, 105, 170, 0.15)
+    ),
+    linear-gradient(to bottom, #38bde5, #087eae 75%, #075985);
+  box-shadow:
+    0 12px 30px rgba(0, 76, 110, 0.25),
+    inset 0 0 30px rgba(255, 255, 255, 0.25);
 }
+
+/* Underwater light */
 
 .light {
   position: absolute;
-  top: -100px;
-  width: 130px;
-  height: 600px;
+  top: -80px;
+  width: 180px;
+  height: 500px;
   background: rgba(255, 255, 255, 0.12);
-  transform: rotate(18deg);
-  animation: light-shimmer 5s ease-in-out infinite alternate;
+  transform: rotate(25deg);
+  filter: blur(18px);
+  animation: lightMove 8s ease-in-out infinite alternate;
 }
 
 .light-one {
-  left: 180px;
+  left: 100px;
 }
 
 .light-two {
@@ -59,9 +73,162 @@
   animation-delay: 2s;
 }
 
-@keyframes light-shimmer {
-  from { opacity: 0.4; }
-  to { opacity: 1; }
+@keyframes lightMove {
+  from {
+    transform: rotate(25deg) translateX(-30px);
+  }
+
+  to {
+    transform: rotate(25deg) translateX(50px);
+  }
+}
+
+/* Bubbles */
+
+.bubble {
+  position: absolute;
+  bottom: 40px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  animation: bubbleFloat 7s linear infinite;
+}
+
+.bubble-one {
+  left: 15%;
+  animation-duration: 8s;
+}
+
+.bubble-two {
+  left: 35%;
+  width: 9px;
+  height: 9px;
+  animation-duration: 6s;
+  animation-delay: 2s;
+}
+
+.bubble-three {
+  left: 65%;
+  animation-duration: 9s;
+  animation-delay: 1s;
+}
+
+.bubble-four {
+  left: 82%;
+  width: 10px;
+  height: 10px;
+  animation-duration: 7s;
+  animation-delay: 3s;
+}
+
+.bubble-five {
+  left: 48%;
+  width: 7px;
+  height: 7px;
+  animation-duration: 10s;
+  animation-delay: 4s;
+}
+
+@keyframes bubbleFloat {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.8;
+  }
+
+  85% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(-430px);
+    opacity: 0;
+  }
+}
+
+/* Sea plants */
+
+.plant {
+  position: absolute;
+  bottom: 25px;
+  width: 90px;
+  height: 140px;
+  z-index: 1;
+}
+
+.plant-one {
+  left: 30px;
+}
+
+.plant-two {
+  right: 35px;
+  transform: scale(0.85);
+}
+
+.plant span {
+  position: absolute;
+  bottom: 0;
+  width: 18px;
+  height: 120px;
+  background: linear-gradient(to top, #075e3c, #25b56d);
+  border-radius: 100% 0 100% 0;
+  transform-origin: bottom;
+  animation: plantMove 3s ease-in-out infinite alternate;
+}
+
+.plant span:nth-child(1) {
+  left: 10px;
+  transform: rotate(-25deg);
+}
+
+.plant span:nth-child(2) {
+  left: 35px;
+  height: 145px;
+  animation-delay: 0.5s;
+}
+
+.plant span:nth-child(3) {
+  left: 60px;
+  height: 110px;
+  transform: rotate(25deg);
+  animation-delay: 1s;
+}
+
+@keyframes plantMove {
+  from {
+    rotate: -5deg;
+  }
+
+  to {
+    rotate: 8deg;
+  }
+}
+
+/* Rocks */
+
+.rock {
+  position: absolute;
+  bottom: 30px;
+  width: 65px;
+  height: 38px;
+  background: linear-gradient(145deg, #64748b, #334155);
+  border-radius: 60% 50% 20% 20%;
+  z-index: 2;
+}
+
+.rock-one {
+  left: 150px;
+}
+
+.rock-two {
+  right: 150px;
+  width: 85px;
+  height: 45px;
 }
 
 /* Sand */
@@ -70,128 +237,10 @@
   position: absolute;
   bottom: 0;
   width: 100%;
-  height: 75px;
-  background: linear-gradient(to bottom, #e9cc83, #c99e55);
-  z-index: 2;
-}
-
-/* Rocks */
-
-.rock {
-  position: absolute;
-  bottom: 55px;
-  background: linear-gradient(145deg, #81999a, #405b61);
-  border-radius: 60% 45% 35% 40%;
-  box-shadow: inset -8px -8px 12px rgba(0, 0, 0, 0.18);
+  height: 28px;
+  background: linear-gradient(to bottom, #f4d58d, #d9a441);
+  border-radius: 50% 50% 0 0;
   z-index: 3;
-}
-
-.rock-one {
-  width: 90px;
-  height: 65px;
-  left: 120px;
-}
-
-.rock-two {
-  width: 65px;
-  height: 45px;
-  right: 150px;
-}
-
-/* Plants */
-
-.plant {
-  position: absolute;
-  bottom: 65px;
-  width: 90px;
-  height: 150px;
-  z-index: 3;
-}
-
-.plant-one {
-  left: 50px;
-}
-
-.plant-two {
-  right: 60px;
-}
-
-.plant span {
-  position: absolute;
-  bottom: 0;
-  width: 18px;
-  height: 130px;
-  background: linear-gradient(to top, #0b6b45, #35c37d);
-  border-radius: 100% 0 100% 0;
-  transform-origin: bottom;
-  animation: plant-sway 3s ease-in-out infinite alternate;
-}
-
-.plant span:nth-child(1) {
-  left: 25px;
-  transform: rotate(-15deg);
-}
-
-.plant span:nth-child(2) {
-  left: 45px;
-  height: 150px;
-  animation-delay: 0.5s;
-}
-
-.plant span:nth-child(3) {
-  left: 60px;
-  height: 110px;
-  transform: rotate(18deg);
-  animation-delay: 1s;
-}
-
-@keyframes plant-sway {
-  from { rotate: -5deg; }
-  to { rotate: 5deg; }
-}
-
-/* Bubbles */
-
-.bubble {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border: 2px solid rgba(255, 255, 255, 0.7);
-  border-radius: 50%;
-  animation: rise 6s infinite linear;
-}
-
-.bubble-one {
-  left: 25%;
-  bottom: 80px;
-}
-
-.bubble-two {
-  left: 55%;
-  bottom: 40px;
-  width: 9px;
-  height: 9px;
-  animation-delay: 2s;
-}
-
-.bubble-three {
-  left: 75%;
-  bottom: 100px;
-  width: 18px;
-  height: 18px;
-  animation-delay: 4s;
-}
-
-@keyframes rise {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  20% { opacity: 1; }
-  100% {
-    transform: translateY(-430px);
-    opacity: 0;
-  }
 }
 
 /* Fish container */
@@ -200,18 +249,31 @@
   position: absolute;
   width: 105px;
   height: 85px;
-  z-index: 5;
-  transition: transform 0.2s;
+  z-index: 4;
+  transition: left 0.1s linear, top 0.1s linear;
+  animation: fishBob 2s ease-in-out infinite;
 }
 
-.facing-left {
+@keyframes fishBob {
+  0%, 100% {
+    margin-top: 0;
+  }
+
+  50% {
+    margin-top: -5px;
+  }
+}
+
+.fish.facing-left {
   transform: scaleX(-1);
 }
 
+/* Fish body */
+
 .fish-body {
   position: absolute;
-  right: 0;
-  top: 7px;
+  left: 12px;
+  top: 18px;
   width: 76px;
   height: 48px;
   overflow: visible;
@@ -220,219 +282,211 @@
 .body-shape {
   position: absolute;
   inset: 0;
-  background: inherit;
   border-radius: 50%;
-  box-shadow:
-    inset -5px -7px 10px rgba(0, 0, 0, 0.15),
-    inset 5px 5px 10px rgba(255, 255, 255, 0.25),
-    0 4px 8px rgba(0, 0, 0, 0.15);
-  z-index: 0;
+  background: linear-gradient(145deg, #ff9f1c, #ff6b35);
+  box-shadow: inset -5px -5px 10px rgba(0, 0, 0, 0.15);
 }
 
 /* Goldfish */
 
 .species-goldfish .body-shape {
-  border-radius: 50%;
-  transform: scale(1.04, 1.08);
+  border-radius: 48% 52% 50% 50%;
+  transform: scale(1.05);
 }
 
 .species-goldfish .tail {
-  width: 49px;
-  height: 54px;
-  top: 3px;
-  left: -5px;
-  clip-path: polygon(100% 50%, 65% 35%, 0 0, 22% 40%, 5% 50%, 22% 60%, 0 100%, 65% 65%);
+  width: 35px;
+  height: 45px;
+  clip-path: polygon(100% 50%, 0 0, 20% 50%, 0 100%);
 }
 
 /* Angelfish */
 
 .species-angelfish .body-shape {
-  border-radius: 0;
-  clip-path: polygon(0 25%, 35% 5%, 75% 15%, 100% 50%, 75% 85%, 35% 95%, 0 75%);
-}
-
-.species-angelfish .tail {
-  width: 35px;
-  height: 42px;
-  top: 10px;
-  clip-path: polygon(100% 50%, 0 0, 20% 50%, 0 100%);
+  border-radius: 48% 48% 45% 45%;
+  clip-path: polygon(50% 0, 100% 35%, 90% 100%, 10% 100%, 0 35%);
 }
 
 .species-angelfish .dorsal-fin {
-  top: -29px;
-  left: 20px;
-  width: 39px;
-  height: 39px;
-  background: linear-gradient(145deg, rgba(255,255,255,0.8), rgba(30,90,180,0.8));
-  clip-path: polygon(0 100%, 45% 0, 100% 100%);
+  top: -25px;
+  left: 12px;
+  width: 50px;
+  height: 30px;
+  clip-path: polygon(0 100%, 30% 0, 100% 100%);
 }
 
 .species-angelfish .bottom-fin {
-  bottom: -28px;
-  left: 23px;
-  width: 36px;
+  bottom: -35px;
+  left: 15px;
+  width: 48px;
   height: 38px;
-  background: linear-gradient(to bottom, rgba(255,255,255,0.8), rgba(30,90,180,0.8));
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  clip-path: polygon(0 0, 100% 0, 65% 100%);
+}
+
+.species-angelfish .tail {
+  width: 25px;
+  height: 55px;
+  clip-path: polygon(100% 50%, 0 0, 20% 50%, 0 100%);
 }
 
 /* Tropical fish */
 
 .species-tropical .body-shape {
-  border-radius: 65% 35% 35% 65%;
-  transform: scaleY(0.72);
+  top: 7px;
+  height: 34px;
+  border-radius: 50%;
+  transform: scaleX(1.1);
 }
 
 .species-tropical .tail {
-  width: 43px;
-  height: 37px;
-  top: 13px;
-  left: -3px;
-  clip-path: polygon(100% 50%, 0 0, 28% 50%, 0 100%);
+  width: 35px;
+  height: 45px;
+  clip-path: polygon(100% 50%, 0 0, 30% 50%, 0 100%);
+}
+
+.species-tropical .dorsal-fin {
+  top: -5px;
+  left: 25px;
+  width: 30px;
+  height: 14px;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
 }
 
 /* Clownfish */
 
 .species-clownfish .body-shape {
   border-radius: 50%;
-  border: 2px solid rgba(50, 30, 20, 0.55);
-  background-image: repeating-linear-gradient(
-    90deg,
-    transparent 0 12px,
-    white 12px 21px,
-    #222 21px 24px,
-    transparent 24px 39px
-  ) !important;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 25%,
+      white 25%,
+      white 38%,
+      transparent 38%,
+      transparent 62%,
+      white 62%,
+      white 75%,
+      transparent 75%
+    ),
+    linear-gradient(145deg, #ff9f1c, #e85d04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6);
 }
 
 .species-clownfish .tail {
-  width: 39px;
-  height: 42px;
-  top: 10px;
+  width: 30px;
+  height: 38px;
   clip-path: polygon(100% 50%, 0 0, 20% 50%, 0 100%);
 }
 
-/* Tail animation */
+/* Tail */
 
 .tail {
   position: absolute;
-  left: 0;
-  top: 12px;
-  width: 37px;
-  height: 39px;
+  left: -8px;
+  top: 28px;
+  width: 35px;
+  height: 35px;
+  background: #ff9f1c;
   clip-path: polygon(100% 50%, 0 0, 20% 50%, 0 100%);
   transform-origin: right center;
-  animation: tail-move 0.45s ease-in-out infinite alternate;
-  filter: brightness(0.95);
-  z-index: 1;
+  animation: tailMove 0.4s ease-in-out infinite alternate;
 }
 
-@keyframes tail-move {
-  from { transform: rotate(-10deg) scaleX(0.95); }
-  to { transform: rotate(10deg) scaleX(1.05); }
+@keyframes tailMove {
+  from {
+    rotate: -12deg;
+  }
+
+  to {
+    rotate: 12deg;
+  }
 }
 
 /* Fins */
 
 .dorsal-fin {
   position: absolute;
-  top: -13px;
+  top: -10px;
   left: 25px;
-  width: 30px;
-  height: 19px;
-  background: rgba(255, 255, 255, 0.45);
-  clip-path: polygon(0 100%, 35% 0, 100% 100%);
-  filter: brightness(0.85);
-  z-index: 2;
+  width: 35px;
+  height: 15px;
+  background: inherit;
+  background-color: #f97316;
+  clip-path: polygon(0 100%, 30% 0, 100% 100%);
 }
 
 .bottom-fin {
   position: absolute;
   bottom: -9px;
-  left: 27px;
-  width: 27px;
+  left: 25px;
+  width: 35px;
   height: 15px;
-  background: rgba(255, 255, 255, 0.4);
-  clip-path: polygon(0 0, 100% 0, 55% 100%);
-  z-index: 2;
+  background: #f97316;
+  clip-path: polygon(0 0, 100% 0, 65% 100%);
 }
 
 .pectoral-fin {
   position: absolute;
-  top: 25px;
-  left: 34px;
-  width: 20px;
-  height: 15px;
+  top: 22px;
+  left: 35px;
+  width: 22px;
+  height: 17px;
   background: rgba(255, 255, 255, 0.4);
-  border-radius: 100% 0 100% 0;
-  transform: rotate(25deg);
-  animation: fin-move 0.7s ease-in-out infinite alternate;
-  z-index: 2;
+  border-radius: 50%;
+  transform: rotate(35deg);
 }
 
-@keyframes fin-move {
-  from { transform: rotate(15deg); }
-  to { transform: rotate(35deg); }
-}
-
-/* Eyes */
+/* Fish face */
 
 .eye {
   position: absolute;
-  right: 12px;
   top: 12px;
-  width: 11px;
-  height: 11px;
-  background: white;
-  border: 2px solid #17252a;
+  right: 12px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
-  z-index: 3;
+  background: white;
+  border: 1px solid #333;
+  z-index: 2;
 }
 
 .eye::after {
   content: "";
   position: absolute;
-  width: 3px;
-  height: 3px;
-  top: 1px;
-  right: 1px;
-  background: #17252a;
+  top: 2px;
+  left: 3px;
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
+  background: #111827;
 }
 
 .gill {
   position: absolute;
-  right: 27px;
-  top: 13px;
-  width: 9px;
-  height: 23px;
-  border-right: 2px solid rgba(80, 40, 20, 0.3);
+  top: 10px;
+  right: 25px;
+  width: 10px;
+  height: 25px;
+  border-right: 2px solid rgba(80, 40, 20, 0.35);
   border-radius: 50%;
-  z-index: 2;
 }
-
-/* Mouth */
 
 .mouth {
   position: absolute;
   right: -3px;
-  top: 28px;
+  top: 24px;
   width: 9px;
-  height: 3px;
-  border-bottom: 2px solid rgba(50, 30, 20, 0.7);
+  height: 5px;
+  border-bottom: 2px solid #5b261b;
   border-radius: 50%;
-  transition: all 0.15s ease;
-  z-index: 3;
+  transition: height 0.15s ease;
 }
 
-.mouth-open {
-  width: 9px;
-  height: 9px;
-  top: 26px;
-  right: -3px;
-  border: 2px solid rgba(50, 30, 20, 0.8);
-  background: rgba(50, 30, 20, 0.25);
+.mouth.mouth-open {
+  height: 12px;
+  width: 10px;
+  border: 2px solid #5b261b;
+  background: #fca5a5;
   border-radius: 50%;
 }
 
@@ -440,13 +494,13 @@
 
 .food {
   position: absolute;
-  width: 10px;
-  height: 10px;
-  background: #8b4513;
-  border: 1px solid #65320e;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  z-index: 4;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  background: #8b4513;
+  border: 2px solid #d69b56;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+  z-index: 5;
 }
 
 /* Controls */
@@ -457,51 +511,58 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 15px;
-  margin-top: 20px;
-}
-
-.controls button,
-.controls select {
-  padding: 12px 25px;
-  font-size: 16px;
-  font-weight: bold;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-.controls button {
-  background: #ff9f1c;
-  color: white;
-  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-}
-
-.controls button:hover {
-  transform: translateY(-2px);
-  background: #f28c0b;
-  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
-}
-
-.controls button:active {
-  transform: translateY(0);
+  margin: 25px auto;
 }
 
 .controls select {
+  padding: 12px 18px;
+  border: 1px solid #8bd3e6;
+  border-radius: 8px;
   background: white;
-  color: #063b54;
-  border: 2px solid #159ac5;
+  color: #075985;
+  font-size: 15px;
+  cursor: pointer;
   outline: none;
 }
 
-.controls select:focus {
-  border-color: #063b54;
+.controls button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background: #0891b2;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
 }
 
-/* Responsive */
+.controls button:hover {
+  background: #0e7490;
+  transform: translateY(-2px);
+}
+
+.controls button:nth-of-type(2) {
+  background: #e05252;
+}
+
+.controls button:nth-of-type(2):hover {
+  background: #c93636;
+}
+
+.controls button:nth-of-type(3) {
+  background: #16a34a;
+}
+
+.controls button:nth-of-type(3):hover {
+  background: #15803d;
+}
+
+/* Responsive design */
 
 @media (max-width: 600px) {
   .aquarium-page {
-    padding: 20px 10px;
+    padding: 18px 10px;
   }
 
   .title h1 {
@@ -509,18 +570,17 @@
   }
 
   .aquarium {
-    width: 100%;
-    height: 450px;
-    border-width: 7px;
+    height: 400px;
+    border-width: 6px;
   }
 
   .controls {
     gap: 10px;
   }
 
-  .controls button,
-  .controls select {
-    padding: 11px 15px;
-    font-size: 14px;
+  .controls select,
+  .controls button {
+    padding: 10px 14px;
+    font-size: 13px;
   }
 }

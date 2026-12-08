@@ -73,6 +73,8 @@ export class App implements OnInit, OnDestroy {
 
   feedingFish: Fish | null = null;
 
+  private nextFishId = 3;
+
   private fishTimer: ReturnType<typeof setInterval> | undefined;
   private foodTimer: ReturnType<typeof setInterval> | undefined;
   private mouthTimer: ReturnType<typeof setTimeout> | undefined;
@@ -218,7 +220,7 @@ export class App implements OnInit, OnDestroy {
     const direction = Math.random() > 0.5 ? 1 : -1;
 
     const newFish: Fish = {
-      id: Date.now(),
+      id: this.nextFishId++,
       species: this.selectedSpecies,
       x: 100 + Math.random() * 550,
       y: 80 + Math.random() * 250,
@@ -237,7 +239,45 @@ export class App implements OnInit, OnDestroy {
     this.chooseNewTarget(newFish);
   }
 
+  removeFish(): void {
+    if (this.fishes.length <= 1) {
+      return;
+    }
+
+    const removedFish = this.fishes[this.fishes.length - 1];
+
+    if (this.feedingFish === removedFish) {
+      this.cancelFeeding();
+    }
+
+    this.fishes.pop();
+    this.cdr.detectChanges();
+  }
+
+  cancelFeeding(): void {
+    this.foodVisible = false;
+    this.feedingFish = null;
+
+    if (this.foodTimer) {
+      clearInterval(this.foodTimer);
+      this.foodTimer = undefined;
+    }
+
+    if (this.mouthTimer) {
+      clearTimeout(this.mouthTimer);
+      this.mouthTimer = undefined;
+    }
+
+    for (const fish of this.fishes) {
+      fish.mouthOpen = false;
+    }
+  }
+
   feedFish(): void {
+    if (this.fishes.length === 0) {
+      return;
+    }
+
     for (const fish of this.fishes) {
       fish.mouthOpen = false;
     }
