@@ -105,7 +105,7 @@ This project was developed to practise and demonstrate frontend development skil
 
 ## 👩‍💻 Developer
 
-**Binara K**
+**Binara Karunathilake**
 
 ICT Undergraduate  
 Rajarata University of Sri Lanka
