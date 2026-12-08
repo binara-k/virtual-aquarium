@@ -276,7 +276,7 @@
   right: 0;
   bottom: 0;
   left: 0;
-  z-index: 1;
+  z-index: 4;
   height: 27px;
   border-radius: 50% 50% 0 0 / 25% 25% 0 0;
   background: linear-gradient(to bottom, #f5d99b, #d6a85d);
@@ -394,23 +394,92 @@
   box-shadow: inset -5px -5px 8px rgba(0, 0, 0, 0.12);
 }
 
-/* Species shapes */
+/* Goldfish */
 
 .species-goldfish .body-shape {
-  height: 47px;
+  top: 5px;
+  width: 75px;
+  height: 49px;
   border-radius: 55% 48% 48% 55%;
 }
 
-.species-angelfish .body-shape {
-  top: 5px;
-  height: 50px;
-  border-radius: 50% 50% 45% 45%;
+.species-goldfish .tail {
+  width: 43px;
+  height: 46px;
+  top: 21px;
+  clip-path: polygon(
+    100% 50%,
+    0 0,
+    18% 30%,
+    5% 50%,
+    18% 70%,
+    0 100%
+  );
 }
 
+.species-goldfish .dorsal-fin {
+  top: -1px;
+  left: 22px;
+  width: 38px;
+  height: 20px;
+  clip-path: polygon(0 100%, 15% 35%, 40% 0, 100% 100%);
+}
+
+/* Angelfish */
+
+.species-angelfish .body-shape {
+  top: 2px;
+  left: 4px;
+  width: 65px;
+  height: 55px;
+  border-radius: 0;
+  clip-path: polygon(
+    0 25%,
+    65% 0,
+    100% 50%,
+    65% 100%,
+    0 75%,
+    18% 50%
+  );
+}
+
+.species-angelfish .dorsal-fin {
+  top: -15px;
+  left: 23px;
+  width: 39px;
+  height: 28px;
+  clip-path: polygon(0 100%, 35% 0, 100% 100%);
+}
+
+.species-angelfish .bottom-fin {
+  bottom: -8px;
+  left: 34px;
+  width: 34px;
+  height: 28px;
+  clip-path: polygon(0 0, 100% 0, 55% 100%);
+}
+
+.species-angelfish .tail {
+  top: 24px;
+  width: 32px;
+  height: 37px;
+  clip-path: polygon(100% 50%, 0 0, 20% 50%, 0 100%);
+}
+
+/* Tropical fish */
+
 .species-tropical .body-shape {
+  top: 9px;
   height: 39px;
   border-radius: 60% 45% 45% 60%;
 }
+
+.species-tropical .dorsal-fin {
+  height: 19px;
+  width: 36px;
+}
+
+/* Clownfish */
 
 .species-clownfish .body-shape {
   height: 43px;
@@ -962,6 +1031,120 @@
   background: #b45309;
 }
 
+/* Reset confirmation dialog */
+
+.confirmation-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 35, 50, 0.55);
+  backdrop-filter: blur(4px);
+  animation: overlayAppear 0.2s ease;
+}
+
+.confirmation-dialog {
+  width: 100%;
+  max-width: 390px;
+  padding: 28px;
+  border: 1px solid #dceef2;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  animation: dialogAppear 0.25s ease;
+}
+
+.confirmation-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: #fee2e2;
+  font-size: 27px;
+}
+
+.confirmation-dialog h2 {
+  margin: 0 0 10px;
+  color: #164e63;
+  font-size: 22px;
+}
+
+.confirmation-dialog p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.confirmation-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.confirmation-actions button {
+  flex: 1;
+  padding: 11px 15px;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.confirmation-actions button:hover {
+  transform: translateY(-2px);
+}
+
+.cancel-reset-button {
+  color: #164e63;
+  background: #e8f4f7;
+}
+
+.cancel-reset-button:hover {
+  background: #d5eaf0;
+}
+
+.confirm-reset-button {
+  color: white;
+  background: #dc2626;
+}
+
+.confirm-reset-button:hover {
+  background: #b91c1c;
+}
+
+@keyframes overlayAppear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialogAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 /* Short desktop screens */
 
 @media (max-height: 760px) and (min-width: 1051px) {
@@ -1141,5 +1324,17 @@
   .controls button {
     flex: 1 1 42%;
     white-space: normal;
+  }
+
+  .confirmation-dialog {
+    padding: 23px 18px;
+  }
+
+  .confirmation-dialog h2 {
+    font-size: 20px;
+  }
+
+  .confirmation-actions {
+    gap: 8px;
   }
 }

@@ -1,4 +1,4 @@
- 
+
 <div class="aquarium-page">
 
   <div class="title">
@@ -54,7 +54,10 @@
           (click)="$event.stopPropagation(); selectFish(fish)"
           [title]="'Click to select fish'"
         >
-          <div class="tail" [style.background]="fish.color1"></div>
+          <div
+            class="tail"
+            [style.background]="fish.color1"
+          ></div>
 
           <div class="fish-body">
             <div
@@ -203,7 +206,7 @@
 
       <button
         class="reset-button"
-        (click)="resetTank()"
+        (click)="requestReset()"
       >
         Reset Tank
       </button>
@@ -269,5 +272,47 @@
     </button>
 
   </div>
+
+  @if (showResetConfirmation) {
+    <div
+      class="confirmation-overlay"
+      (click)="cancelReset()"
+    >
+      <div
+        class="confirmation-dialog"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="resetDialogTitle"
+        aria-describedby="resetDialogDescription"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="confirmation-icon">⚠️</div>
+
+        <h2 id="resetDialogTitle">Reset Aquarium?</h2>
+
+        <p id="resetDialogDescription">
+          Are you sure you want to reset your aquarium?
+          All fish will be removed and the tank will return
+          to its initial state.
+        </p>
+
+        <div class="confirmation-actions">
+          <button
+            class="cancel-reset-button"
+            (click)="cancelReset()"
+          >
+            Cancel
+          </button>
+
+          <button
+            class="confirm-reset-button"
+            (click)="confirmReset()"
+          >
+            Yes, Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  }
 
 </div>
