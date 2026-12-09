@@ -67,7 +67,6 @@ export class App implements OnInit, OnDestroy {
   private mouthTimer:
     ReturnType<typeof setTimeout> | undefined;
 
-  // Fish and sand dimensions from the aquarium CSS
   private readonly fishHeight = 85;
   private readonly sandHeight = 27;
   private readonly sandGap = 5;
@@ -87,11 +86,9 @@ export class App implements OnInit, OnDestroy {
     }, 30);
   }
 
-  // Calculate the maximum safe swimming position
   private getMaxFishY(): number {
     const aquarium = document.querySelector<HTMLElement>('.aquarium');
 
-    // Fallback height if the aquarium is not yet available
     const tankHeight = aquarium?.clientHeight ?? 430;
 
     const maxY =
@@ -187,7 +184,6 @@ export class App implements OnInit, OnDestroy {
     ).value;
   }
 
-  // Move all fish
   moveAllFish(): void {
     this.fishes.forEach(fish => {
       if (this.feedingFish?.id === fish.id) {
@@ -198,7 +194,6 @@ export class App implements OnInit, OnDestroy {
     });
   }
 
-  // Normal swimming
   moveNormally(fish: Fish): void {
     const dx = fish.targetX - fish.x;
     const dy = fish.targetY - fish.y;
@@ -231,7 +226,6 @@ export class App implements OnInit, OnDestroy {
     this.keepFishInside(fish);
   }
 
-  // Chase food using the mouth position
   moveTowardFood(fish: Fish): void {
     const foodCenterX = this.foodX + 5.5;
     const foodCenterY = this.foodY + 5.5;
@@ -279,7 +273,6 @@ export class App implements OnInit, OnDestroy {
     this.keepFishInside(fish);
   }
 
-  // Keep fish inside the visible aquarium area
   keepFishInside(fish: Fish): void {
     fish.x = Math.max(10, Math.min(740, fish.x));
 
@@ -288,13 +281,11 @@ export class App implements OnInit, OnDestroy {
     fish.y = Math.max(20, Math.min(maxY, fish.y));
   }
 
-  // Generate new swimming targets
   chooseNewTarget(fish: Fish): void {
     fish.targetX = 30 + Math.random() * 680;
 
     const maxY = this.getMaxFishY();
 
-    // Most targets are selected from the lower swimming area
     const lowerAreaStart = 20 + (maxY - 20) * 0.55;
 
     if (Math.random() < 0.70) {
@@ -302,13 +293,11 @@ export class App implements OnInit, OnDestroy {
         lowerAreaStart +
         Math.random() * (maxY - lowerAreaStart);
     } else {
-      // Occasionally swim through the entire aquarium
       fish.targetY =
         20 + Math.random() * (maxY - 20);
     }
   }
 
-  // Add a new fish
   addFish(): void {
     const newId = this.nextFishId++;
     const maxY = this.getMaxFishY();
@@ -364,7 +353,6 @@ export class App implements OnInit, OnDestroy {
         .padStart(6, '0');
   }
 
-  // Remove selected fish
   removeFish(): void {
     const fish = this.selectedFish;
 
@@ -381,23 +369,19 @@ export class App implements OnInit, OnDestroy {
     this.clearSelection();
   }
 
-  // Open reset confirmation
   requestReset(): void {
     this.showResetConfirmation = true;
   }
 
-  // Cancel reset
   cancelReset(): void {
     this.showResetConfirmation = false;
   }
 
-  // Confirm and reset the aquarium
   confirmReset(): void {
     this.showResetConfirmation = false;
     this.resetTank();
   }
 
-  // Reset the aquarium
   resetTank(): void {
     this.cancelFeeding();
 
@@ -409,7 +393,6 @@ export class App implements OnInit, OnDestroy {
     this.cdr.detectChanges();
   }
 
-  // Cancel food animation and feeding
   cancelFeeding(): void {
     this.foodVisible = false;
 
@@ -430,7 +413,6 @@ export class App implements OnInit, OnDestroy {
     this.feedingFish = null;
   }
 
-  // Drop food into the aquarium
   feedFish(): void {
     if (this.fishes.length === 0) return;
 
@@ -453,7 +435,6 @@ export class App implements OnInit, OnDestroy {
     }, 30);
   }
 
-  // Find the closest fish to the food
   findClosestFish(): Fish {
     let closestFish = this.fishes[0];
     let shortestDistance = Infinity;
@@ -479,7 +460,6 @@ export class App implements OnInit, OnDestroy {
     return closestFish;
   }
 
-  // Fish eats the food and resumes swimming
   eatFood(fish: Fish): void {
     this.foodVisible = false;
 
