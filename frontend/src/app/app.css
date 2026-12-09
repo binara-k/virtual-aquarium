@@ -23,8 +23,6 @@
   background: linear-gradient(to bottom, #e8f7fb, #c6edf5);
 }
 
-/* Heading */
-
 .title {
   text-align: center;
   margin: 0 0 2px;
@@ -42,8 +40,6 @@
   font-size: 14px;
 }
 
-/* Main layout */
-
 .aquarium-layout {
   display: flex;
   align-items: stretch;
@@ -53,8 +49,6 @@
   min-height: 0;
   margin: 0 auto;
 }
-
-/* Aquarium tank */
 
 .aquarium {
   position: relative;
@@ -82,8 +76,6 @@
 .aquarium.theme-fantasy {
   background: linear-gradient(to bottom, #a78bfa, #6651b8 55%, #342b78);
 }
-
-/* Light rays */
 
 .light {
   position: absolute;
@@ -119,8 +111,6 @@
     opacity: 0.22;
   }
 }
-
-/* Bubbles */
 
 .bubble {
   position: absolute;
@@ -189,8 +179,6 @@
   }
 }
 
-/* Sea plants */
-
 .plant {
   position: absolute;
   bottom: 30px;
@@ -245,8 +233,6 @@
   }
 }
 
-/* Rocks */
-
 .rock {
   position: absolute;
   bottom: 27px;
@@ -269,8 +255,6 @@
   background: linear-gradient(145deg, #94a3b8, #475569);
 }
 
-/* Sand */
-
 .sand {
   position: absolute;
   right: 0;
@@ -290,8 +274,6 @@
 .theme-fantasy .sand {
   background: linear-gradient(to bottom, #d8c7ff, #8873bd);
 }
-
-/* Fish */
 
 .fish {
   position: absolute;
@@ -322,8 +304,6 @@
   }
 }
 
-/* Selected fish */
-
 .fish.selected::after {
   content: "";
   position: absolute;
@@ -348,8 +328,6 @@
   }
 }
 
-/* Fish tail */
-
 .tail {
   position: absolute;
   top: 25px;
@@ -372,8 +350,6 @@
   }
 }
 
-/* Fish body */
-
 .fish-body {
   position: absolute;
   top: 15px;
@@ -393,8 +369,6 @@
   border-radius: 55% 48% 48% 55%;
   box-shadow: inset -5px -5px 8px rgba(0, 0, 0, 0.12);
 }
-
-/* Goldfish */
 
 .species-goldfish .body-shape {
   top: 5px;
@@ -424,8 +398,6 @@
   height: 20px;
   clip-path: polygon(0 100%, 15% 35%, 40% 0, 100% 100%);
 }
-
-/* Angelfish */
 
 .species-angelfish .body-shape {
   top: 2px;
@@ -466,8 +438,6 @@
   clip-path: polygon(100% 50%, 0 0, 20% 50%, 0 100%);
 }
 
-/* Tropical fish */
-
 .species-tropical .body-shape {
   top: 9px;
   height: 39px;
@@ -479,14 +449,10 @@
   width: 36px;
 }
 
-/* Clownfish */
-
 .species-clownfish .body-shape {
   height: 43px;
   border-radius: 55% 48% 48% 55%;
 }
-
-/* Clownfish stripes */
 
 .species-clownfish .body-shape::before,
 .species-clownfish .body-shape::after {
@@ -509,8 +475,6 @@
 .species-clownfish .body-shape::after {
   left: 48px;
 }
-
-/* Fins */
 
 .dorsal-fin {
   position: absolute;
@@ -558,8 +522,6 @@
     transform: rotate(45deg);
   }
 }
-
-/* Fish face */
 
 .eye {
   position: absolute;
@@ -612,8 +574,6 @@
   border-radius: 50%;
 }
 
-/* Food */
-
 .food {
   position: absolute;
   z-index: 6;
@@ -625,8 +585,6 @@
   box-shadow: 0 0 5px rgba(250, 204, 21, 0.8);
   pointer-events: none;
 }
-
-/* Empty tank */
 
 .empty-tank-message {
   position: absolute;
@@ -658,8 +616,6 @@
   font-size: 12px;
 }
 
-/* Information column */
-
 .information-column {
   display: flex;
   flex: 0 0 300px;
@@ -668,8 +624,6 @@
   width: 300px;
   min-height: 0;
 }
-
-/* Fish information panel */
 
 .fish-panel {
   display: flex;
@@ -721,8 +675,6 @@
   background: #e2e8f0;
 }
 
-/* Fish details */
-
 .fish-details {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -762,8 +714,6 @@
   box-shadow: 0 0 0 1px #cbd5e1;
 }
 
-/* Swimming speed */
-
 .speed-controls {
   margin-top: 13px;
 }
@@ -799,8 +749,6 @@
   color: #8299a1;
   font-size: 10px;
 }
-
-/* Rename fish */
 
 .rename-controls {
   display: flex;
@@ -857,8 +805,6 @@
   line-height: 1.4;
 }
 
-/* No fish selected */
-
 .no-selection {
   display: flex;
   flex: 1;
@@ -889,8 +835,6 @@
   line-height: 1.5;
 }
 
-/* Reset button */
-
 .reset-button {
   flex: 0 0 auto;
   display: block;
@@ -916,8 +860,6 @@
 .reset-button:active {
   transform: translateY(0);
 }
-
-/* Theme selection */
 
 .theme-controls {
   display: flex;
@@ -945,8 +887,6 @@
   font-size: 13px;
   cursor: pointer;
 }
-
-/* Main controls */
 
 .controls {
   display: flex;
@@ -1030,8 +970,6 @@
 .feed-button:hover:not(:disabled) {
   background: #b45309;
 }
-
-/* Reset confirmation dialog */
 
 .confirmation-overlay {
   position: fixed;
@@ -1145,8 +1083,6 @@
   }
 }
 
-/* Short desktop screens */
-
 @media (max-height: 760px) and (min-width: 1051px) {
   .aquarium-page {
     padding-top: 9px;
@@ -1222,8 +1158,6 @@
   }
 }
 
-/* Smaller screens */
-
 @media (max-width: 1050px) {
   .aquarium-page {
     width: 100%;
@@ -1277,8 +1211,6 @@
     flex-wrap: wrap;
   }
 }
-
-/* Mobile screens */
 
 @media (max-width: 600px) {
   .aquarium-page {
