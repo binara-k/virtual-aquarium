@@ -26,23 +26,23 @@ An interactive virtual aquarium built with **Angular, TypeScript, HTML5, and CSS
 
 ### 🌊 Ocean Blue Theme
 
-![Ocean Blue Theme](Screenshots/01-ocean-theme.png)
+![Ocean Blue Theme](Screenshots/ocean-theme.png)
 
 ### 🌅 Sunset Reef Theme
 
-![Sunset Reef Theme](Screenshots/02-sunset-theme.png)
+![Sunset Reef Theme](Screenshots/sunset-theme.png)
 
 ### 🧚 Fantasy Theme
 
-![Fantasy Theme](Screenshots/03-fantasy-theme.png)
+![Fantasy Theme](Screenshots/fantasy-theme.png)
 
 ### 🐟 Fish Information Panel
 
-![Fish Information Panel](Screenshots/04-fish-information.png)
+![Fish Information Panel](Screenshots/fish-information.png)
 
 ### 🫧 Empty Aquarium
 
-![Empty Aquarium](Screenshots/05-empty-aquarium.png)
+![Empty Aquarium](Screenshots/empty-aquarium.png)
 
 ## 🚀 Getting Started
 
