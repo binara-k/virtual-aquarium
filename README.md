@@ -118,4 +118,4 @@ Rajarata University of Sri Lanka
 
 ---
 
-*Created as a frontend development project to explore Angular, TypeScript, CSS animations, and interactive user interface design.*
+Created as a frontend development project to explore Angular, TypeScript, CSS animations, and interactive user interface design.
